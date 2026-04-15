@@ -32,7 +32,7 @@ function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Home Page</title>
+        <title>BookEase - Homepage</title>
 
         <meta name="description" content="BookEase - Homepage" />
 
