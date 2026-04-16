@@ -21,7 +21,7 @@ function Register() {
         <title>BookEase - Register</title>
 
         <meta name="og:title" content="BookEase - Register" />
-        <meta property="og:description" content="BookEase - Register" />
+        <meta name="og:description" content="BookEase - Register" />
       </Helmet>
 
       <div className="min-h-screen flex bg-surface-50">
@@ -49,30 +49,32 @@ function Register() {
             <ul className="mt-6 space-y-3 text-sm text-brand-200">
               <li className="flex items-center gap-2">
                 <span className="w-4 h-4 rounded-full bg-accent-400 flex items-center justify-center flex-shrink-0">
-                  <Check className="2-2.5 h-2.5 text-white" />
+                  <Check className="w-2.5 h-2.5 text-white" size={12} />
                 </span>
                 Free to create an account
               </li>
               <li className="flex items-center gap-2">
+                {" "}
                 <span className="w-4 h-4 rounded-full bg-accent-400 flex items-center justify-center flex-shrink-0">
-                  <Check className="2-2.5 h-2.5 text-white" />
+                  <Check className="w-2.5 h-2.5 text-white" size={12} />
                 </span>
                 No hidden fees
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-4 h-4 rounded-full bg-accent-400 flex items-center justify-center flex-shrink-0">
-                  <Check className="2-2.5 h-2.5 text-white" />
+                  <Check className="w-2.5 h-2.5 text-white" size={12} />
                 </span>
                 Instant booking confirmation
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-4 h-4 rounded-full bg-accent-400 flex items-center justify-center flex-shrink-0">
-                  <Check className="2-2.5 h-2.5 text-white" />
+                  <Check className="w-2.5 h-2.5 text-white" size={12} />
                 </span>
                 Secure payment with Xendit
               </li>
             </ul>
           </div>
+
           <div className="relative text-sm text-brand-300">© 2026 BookEase</div>
         </div>
 
@@ -90,7 +92,7 @@ function Register() {
               <h1 className="text-2xl font-bold text-surface-900">
                 Create your account
               </h1>
-              <p className="text-surface-900 mt-1 text-sm">
+              <p className="text-surface-800 mt-1 text-sm">
                 Already have an account?{" "}
                 <Link
                   to="/login"
@@ -102,8 +104,8 @@ function Register() {
             </div>
 
             <button
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-surface-200 rounded-xl
-            hover:bg-surface-50 transition-all font-medium text-surface-800 text-sm mb-6 shadow-sm"
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-surface-200 rounded-xl hover:bg-surface-50 transition-all
+            font-medium text-surface-800 text-sm mb-6 shadow-sm"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path
@@ -211,12 +213,11 @@ function Register() {
                   </button>
                 </div>
               </div>
-
               <button
                 type="submit"
                 className="btn-primary w-full flex items-center justify-center gap-2 py-3 mt-2"
               >
-                Create Account
+                Create account
               </button>
             </form>
 
@@ -225,11 +226,10 @@ function Register() {
               <Link className="text-brand-600 hover:underline">
                 Terms of Service
               </Link>{" "}
-              and
-              <Link className="ml-1 text-brand-600 hover:underline">
+              and{" "}
+              <Link className="text-brand-600 hover:underline">
                 Privacy Policy
               </Link>
-              .
             </p>
           </div>
         </div>

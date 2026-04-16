@@ -2,6 +2,7 @@ import { ArrowRight, Clock, Search, Shield, Star, Zap } from "lucide-react";
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
 
 function HomePage() {
   const FEATURES = [
@@ -39,6 +40,8 @@ function HomePage() {
         <meta property="og:title" content="BookEase - Homepage" />
         <meta property="og:description" content="BookEase - Homepage" />
       </Helmet>
+
+      <Navbar />
 
       <div className="min-h-screen bg-surface-50">
         <section className="relative bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white overflow-hidden">
