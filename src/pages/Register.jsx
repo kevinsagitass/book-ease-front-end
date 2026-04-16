@@ -12,6 +12,7 @@ import React, { useState, useContext } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import Navbar from "../components/Navbar";
 
 function Register() {
   const [form, setForm] = useState({
@@ -43,6 +44,8 @@ function Register() {
         <meta name="og:title" content="BookEase - Register" />
         <meta name="og:description" content="BookEase - Register" />
       </Helmet>
+
+      <Navbar />
 
       <div className="min-h-screen flex bg-surface-50">
         <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-900 to-brand-700 text-white flex-col justify-between p-12 relative overflow-hidden">

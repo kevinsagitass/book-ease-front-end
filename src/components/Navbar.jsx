@@ -3,13 +3,16 @@ import {
   ChevronDown,
   LayoutDashboard,
   LogOut,
+  Menu,
   Settings,
+  X,
 } from "lucide-react";
 import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
 function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const isActive = (path) => location.pathname === path;
@@ -106,12 +109,80 @@ function Navbar() {
               </>
             )}
           </div>
-          
-          
 
-
+          <button
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-lg hover:bg-surface-100 transition-colors"
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <div className="md:hidden border-t border-surface-100 bg-white">
+          <div className="px-4 py-3 space-y-1">
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="block px-4 py-2.5 rounded-xl text-sm font-medium text-surface-800 hover:bg-surface-50"
+            >
+              Home
+            </Link>
+            <Link
+              to="/services"
+              onClick={() => setMobileOpen(false)}
+              className="block px-4 py-2.5 rounded-xl text-sm font-medium text-surface-800 hover:bg-surface-50"
+            >
+              Services
+            </Link>
+            {isAuthenticated ? (
+              <>
+                {user?.role === "ADMIN" ? (
+                  <Link
+                    to="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="block px-4 py-2.5 rounded-xl text-sm font-medium text-surface-800 hover:bg-surface-50"
+                  >
+                    Admin Dashboard
+                  </Link>
+                ) : (
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setMobileOpen(false)}
+                    className="block px-4 py-2.5 rounded-xl text-sm font-medium text-surface-800 hover:bg-surface-50"
+                  >
+                    My Dashboard
+                  </Link>
+                )}
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <div className="flex gap-2 pt-2">
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 btn-secondary text-center text-sm py-2"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 btn-primary text-center text-sm py-2"
+                >
+                  Get started
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
