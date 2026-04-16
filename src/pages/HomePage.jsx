@@ -3,6 +3,9 @@ import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { useQuery } from "@tanstack/react-query";
+import { getAllService } from "../services/ServiceService";
+import ServiceCard from "../components/ServiceCard";
 
 function HomePage() {
   const FEATURES = [
@@ -29,6 +32,13 @@ function HomePage() {
   ];
 
   const [search, setSearch] = useState("");
+
+  const { data } = useQuery({
+    queryKey: ["services-featured"],
+    queryFn: () => getAllService({ limit: 2 }),
+  });
+
+  const services = data?.data?.services || [];
 
   return (
     <>
@@ -145,7 +155,9 @@ function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-5">
-            {/* Need to Add Component Card */}
+            {services.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
           </div>
         </section>
 
