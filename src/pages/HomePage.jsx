@@ -35,10 +35,10 @@ function HomePage() {
 
   const { data } = useQuery({
     queryKey: ["services-featured"],
-    queryFn: () => getAllService({ limit: 2 }),
+    queryFn: () => getAllService(),
   });
 
-  const services = data?.data?.services || [];
+  const services = data?.data || [];
 
   return (
     <>
