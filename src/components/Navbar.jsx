@@ -1,9 +1,22 @@
-import { CalendarDays } from "lucide-react";
-import React from "react";
+import {
+  CalendarDays,
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Settings,
+} from "lucide-react";
+import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
 function Navbar() {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
   const isActive = (path) => location.pathname === path;
+
+  const { isAuthenticated, user } = useContext(AuthContext);
+
+  const handleLogout = () => {};
 
   return (
     <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-surface-100 shadow-sm">
@@ -34,13 +47,69 @@ function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Link to="/login" className="btn-secondary py-2 px-4 text-sm">
-              Sign in
-            </Link>
-            <Link to="/register" className="btn-primary py-2 px-4 text-sm">
-              Get started
-            </Link>
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setDropdownOpen((prev) => !prev)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-50 transition-colors"
+                >
+                  <span className="text-sm font-medium text-surface-700">
+                    {user?.name}
+                  </span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-surface-400 transition-transform ${dropdownOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {dropdownOpen && (
+                  <div className="absolute right-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-surface-100 py-1 animate-scale-in">
+                    <div className="px-4 p-2 border-b border-surface-100">
+                      <p className="text-xs text-surface-400">Signed in as</p>
+                      <p className="text-sm font-semibold text-surface-800 truncate">
+                        {user?.email}
+                      </p>
+                    </div>
+                    {user?.role === "ADMIN" ? (
+                      <Link
+                        to="/admin"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2.5 text-sm text-surface-700 hover:bg-surface-50 transition-colors"
+                      >
+                        <Settings size={15} /> Admin Dashboard
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2.5 text-sm text-surface-700 hover:bg-surface-50 transition-colors"
+                      >
+                        <LayoutDashboard size={15} /> My Dashboard
+                      </Link>
+                    )}
+                    <button
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <LogOut size={15} /> Sign out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <Link to="/login" className="btn-secondary py-2 px-4 text-sm">
+                  Sign in
+                </Link>
+                <Link to="/register" className="btn-primary py-2 px-4 text-sm">
+                  Get started
+                </Link>
+              </>
+            )}
           </div>
+          
+          
+
+
         </div>
       </div>
     </nav>

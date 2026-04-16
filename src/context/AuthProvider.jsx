@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { registerUser } from "../services/AuthService";
+import { loginUser, registerUser } from "../services/AuthService";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -21,17 +21,38 @@ function AuthProvider({ children }) {
         localStorage.setItem("token", result.data.token);
         setIsAuthenticated(true);
         toast.success("Success!");
-        navigate("/dashboard");
+        navigate("/");
       } else {
         toast.error(result.data.message);
       }
     } catch (err) {
-      toast.error(err);
+      toast.error(err.response?.data?.message || "Something is wrong");
+    }
+  };
+
+  const login = async (email, password) => {
+    try {
+      const result = await loginUser(email, password);
+
+      if (result.status === "Success") {
+        setUser(result.data.user);
+        setToken(result.data.token);
+        localStorage.setItem("token", result.data.token);
+        setIsAuthenticated(true);
+        toast.success("Success!");
+        navigate("/");
+      } else {
+        toast.error(result.data.message);
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Something is wrong");
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, isAuthenticated, register }}>
+    <AuthContext.Provider
+      value={{ user, token, isAuthenticated, register, login }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -1,11 +1,28 @@
 import { CalendarDays, Eye, EyeOff, Lock, Mail } from "lucide-react";
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { AuthContext } from "../context/AuthContext";
 
 function Login() {
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
   const [showPass, setShowPass] = useState(false);
+
+  const { login } = useContext(AuthContext);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await login(form.email, form.password);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   return (
     <>
@@ -19,7 +36,6 @@ function Login() {
       <Navbar />
 
       <div className="min-h-screen flex bg-surface-50">
-
         <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-900 to-brand-700 text-white flex-col justify-between p-12 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
@@ -102,7 +118,7 @@ function Login() {
               <div className="flex-1 h-px bg-surface-200"></div>
             </div>
 
-            <form className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-surface-800 mb-1.5">
                   Email address
@@ -114,6 +130,10 @@ function Login() {
                   />
                   <input
                     type="email"
+                    value={form.email}
+                    onChange={(e) =>
+                      setForm({ ...form, email: e.target.value })
+                    }
                     className="input pl-10"
                     placeholder="you@example.com"
                     required
@@ -132,6 +152,10 @@ function Login() {
                   />
                   <input
                     type={showPass ? "text" : "password"}
+                    value={form.password}
+                    onChange={(e) =>
+                      setForm({ ...form, password: e.target.value })
+                    }
                     className="input pl-10"
                     placeholder="******"
                     required
