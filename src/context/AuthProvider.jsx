@@ -49,9 +49,17 @@ function AuthProvider({ children }) {
     }
   };
 
+  const logout = () => {
+    setUser(null);
+    setToken("");
+    localStorage.removeItem("token");
+    setIsAuthenticated(false);
+    navigate("/login");
+  };
+
   return (
     <AuthContext.Provider
-      value={{ user, token, isAuthenticated, register, login }}
+      value={{ user, token, isAuthenticated, register, login, logout }}
     >
       {children}
     </AuthContext.Provider>
