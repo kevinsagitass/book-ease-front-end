@@ -6,6 +6,8 @@ import Login from "./pages/Login";
 import { Toaster } from "react-hot-toast";
 import AuthProvider from "./context/AuthProvider";
 import Dashboard from "./pages/Dashboard";
+import ServicesPage from "./pages/ServicesPage";
+import ServiceDetailPage from "./pages/ServiceDetailPage";
 
 function App() {
   return (
@@ -29,6 +31,8 @@ function App() {
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/:id" element={<ServiceDetailPage />} />
             </Routes>
           </HelmetProvider>
         </AuthProvider>

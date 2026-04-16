@@ -44,7 +44,7 @@ function Navbar() {
               Home
             </Link>
             <Link
-              to="/"
+              to="/services"
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isActive("/services") ? "text-brand-600 bg-brand-50" : "text-surface-800 hover:text-surface-900 hover:bg-surface-50"}`}
             >
               Services

@@ -35,10 +35,10 @@ function HomePage() {
 
   const { data } = useQuery({
     queryKey: ["services-featured"],
-    queryFn: () => getAllService(),
+    queryFn: () => getAllService({ limit: 4 }),
   });
 
-  const services = data?.data || [];
+  const services = data?.data?.services || [];
 
   return (
     <>
@@ -113,7 +113,7 @@ function HomePage() {
             {[
               { emoji: "🏓", label: "Sports" },
               { emoji: "💇", label: "Beauty" },
-              { emoji: "💆", label: "Welness" },
+              { emoji: "💆", label: "Wellness" },
               { emoji: "🏋️‍♂️", label: "Fitness" },
             ].map(({ emoji, label }) => (
               <Link
