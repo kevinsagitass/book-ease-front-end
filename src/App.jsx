@@ -8,6 +8,8 @@ import AuthProvider from "./context/AuthProvider";
 import Dashboard from "./pages/Dashboard";
 import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
+import BookingPage from "./pages/BookingPage";
+import BookingDetailPage from "./pages/BookingDetailPage";
 
 function App() {
   return (
@@ -33,6 +35,8 @@ function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/:id" element={<ServiceDetailPage />} />
+              <Route path="/services/:id/book" element={<BookingPage />} />
+              <Route path="/bookings/:id" element={<BookingDetailPage />} />
             </Routes>
           </HelmetProvider>
         </AuthProvider>
