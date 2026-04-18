@@ -1,7 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
-import React from "react";
-import { Link, useParams } from "react-router-dom";
-import { getBookingById } from "../services/BookingService";
+import { QueryClient, useMutation, useQuery } from "@tanstack/react-query";
+import React, { useEffect } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { cancelBooking, getBookingById } from "../services/BookingService";
 import Navbar from "../components/Navbar";
 import { Helmet } from "react-helmet-async";
 import {
@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { formatCurrency, StatusBadge } from "../helper/ui";
 import { format } from "date-fns";
+import toast from "react-hot-toast";
+import { createPayment } from "../services/PaymentService";
 
 const statusIcon = {
   CONFIRMED: <CheckCircle size={20} className="text-green-500" />,
@@ -26,12 +28,48 @@ const statusIcon = {
 
 function BookingDetailPage() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
 
-  const { data } = useQuery({
+  const queryClient = new QueryClient();
+
+  const { data, refetch } = useQuery({
     queryKey: ["booking", id],
     queryFn: () => getBookingById(id),
   });
   const booking = data?.data;
+
+  useEffect(() => {
+    const result = searchParams.get("payment");
+    if (result === "success") {
+      toast.success("Payment confirmed! Your booking is now confirmed.");
+      refetch();
+    } else if (result === "failed") {
+      toast.error("Payment failed. Please try again.");
+    }
+  }, []);
+
+  const payMutation = useMutation({
+    mutationFn: () => createPayment(id),
+    onSuccess: (res) => {
+      const url = res.data.xenditPaymentUrl;
+      if (url) window.open(url, "_blank");
+      else toast.error("Payment URL not available");
+      queryClient.invalidateQueries(["booking", id]);
+    },
+    onError: (err) => toast.error(err.response?.message || "Payment failed"),
+  });
+
+  const cancelMutation = useMutation({
+    mutationFn: () => cancelBooking(id),
+    onSuccess: () => {
+      toast.success("Booking cancelled");
+      queryClient.invalidateQueries(["booking", id]);
+    },
+    onError: (err) => toast.error(err.response?.message || "Cancel failed"),
+  });
+
+  const canPay = booking?.status === "WAITING_PAYMENT";
+  const canCancel = !["COMPLETED", "CANCELLED"].includes(booking?.status);
 
   if (!booking)
     return (
@@ -197,12 +235,22 @@ function BookingDetailPage() {
           )}
 
           <div className="flex flex-col sm:flex-row gap-3">
-            <button className="btn-primary flex items-center justify-center gap-2 py-3 flex-1">
-              <CreditCard size={16} /> Pay Now
-            </button>
-            <button className="btn-secondary flex items-center justify-center gap-2 py-3 flex-1 sm:flex-none text-red-600 border-red-200 hover:bg-red-50">
-              <XCircle size={16} /> Cancel Booking
-            </button>
+            {canPay && (
+              <button
+                onClick={() => payMutation.mutate()}
+                className="btn-primary flex items-center justify-center gap-2 py-3 flex-1"
+              >
+                <CreditCard size={16} /> Pay Now
+              </button>
+            )}
+            {canCancel && (
+              <button
+                onClick={() => cancelMutation.mutate()}
+                className="btn-secondary flex items-center justify-center gap-2 py-3 flex-1 sm:flex-none text-red-600 border-red-200 hover:bg-red-50"
+              >
+                <XCircle size={16} /> Cancel Booking
+              </button>
+            )}
           </div>
         </div>
       </div>
