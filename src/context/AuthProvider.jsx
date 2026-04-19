@@ -5,12 +5,19 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 function AuthProvider({ children }) {
-  const [user, setUser] = useState();
-  const [token, setToken] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(() => {
+    const localStorageUser = localStorage.getItem("user");
+    if (localStorageUser) {
+      return JSON.parse(localStorageUser);
+    }
+  });
+  const [token, setToken] = useState(() => localStorage.getItem("token") || "");
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    !!localStorage.getItem("token"),
+  );
 
   const navigate = useNavigate();
-  
+
   const register = async (user) => {
     try {
       const result = await registerUser(user);
@@ -19,6 +26,7 @@ function AuthProvider({ children }) {
         setUser(result.data.user);
         setToken(result.data.token);
         localStorage.setItem("token", result.data.token);
+        localStorage.setItem("user", JSON.stringify(result.data.user));
         setIsAuthenticated(true);
         toast.success("Success!");
         navigate("/");
@@ -38,6 +46,7 @@ function AuthProvider({ children }) {
         setUser(result.data.user);
         setToken(result.data.token);
         localStorage.setItem("token", result.data.token);
+        localStorage.setItem("user", JSON.stringify(result.data.user));
         setIsAuthenticated(true);
         toast.success("Success!");
         navigate("/");
@@ -53,6 +62,7 @@ function AuthProvider({ children }) {
     setUser(null);
     setToken("");
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
     setIsAuthenticated(false);
     navigate("/login");
   };
