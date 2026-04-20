@@ -10,6 +10,9 @@ import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import BookingPage from "./pages/BookingPage";
 import BookingDetailPage from "./pages/BookingDetailPage";
+import GuestRoute from "./helper/GuestRoute";
+import ProtectedRoute from "./helper/ProtectedRoute";
+import AdminLayout from "./components/AdminLayout";
 
 function App() {
   return (
@@ -30,13 +33,19 @@ function App() {
           <HelmetProvider>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/:id" element={<ServiceDetailPage />} />
-              <Route path="/services/:id/book" element={<BookingPage />} />
-              <Route path="/bookings/:id" element={<BookingDetailPage />} />
+
+              <Route element={<GuestRoute />}>
+                <Route path="/register" element={<Register />} />
+                <Route path="/login" element={<Login />} />
+              </Route>
+
+              <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/services/:id/book" element={<BookingPage />} />
+                <Route path="/bookings/:id" element={<BookingDetailPage />} />
+              </Route>
             </Routes>
           </HelmetProvider>
         </AuthProvider>
