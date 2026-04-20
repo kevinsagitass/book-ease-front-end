@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { loginUser, registerUser } from "../services/AuthService";
 import toast from "react-hot-toast";
