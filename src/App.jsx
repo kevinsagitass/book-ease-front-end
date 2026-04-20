@@ -13,6 +13,7 @@ import BookingDetailPage from "./pages/BookingDetailPage";
 import GuestRoute from "./helper/GuestRoute";
 import ProtectedRoute from "./helper/ProtectedRoute";
 import AdminLayout from "./components/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
   return (
@@ -45,6 +46,15 @@ function App() {
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/services/:id/book" element={<BookingPage />} />
                 <Route path="/bookings/:id" element={<BookingDetailPage />} />
+              </Route>
+
+              <Route
+                path="/admin"
+                element={<ProtectedRoute isAdminOnly={true} />}
+              >
+                <Route element={<AdminLayout />}>
+                  <Route index element={<AdminDashboard />} />
+                </Route>
               </Route>
             </Routes>
           </HelmetProvider>
