@@ -14,6 +14,9 @@ import GuestRoute from "./helper/GuestRoute";
 import ProtectedRoute from "./helper/ProtectedRoute";
 import AdminLayout from "./components/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminBookings from "./pages/admin/AdminBooking";
+import AdminServices from "./pages/admin/AdminServices";
+import AdminUsers from "./pages/admin/AdminUsers";
 
 function App() {
   return (
@@ -54,6 +57,9 @@ function App() {
               >
                 <Route element={<AdminLayout />}>
                   <Route index element={<AdminDashboard />} />
+                  <Route path="bookings" element={<AdminBookings />} />
+                  <Route path="services" element={<AdminServices />} />
+                  <Route path="users" element={<AdminUsers />} />
                 </Route>
               </Route>
             </Routes>
