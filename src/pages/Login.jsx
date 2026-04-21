@@ -24,6 +24,10 @@ function Login() {
     }
   };
 
+  const handleGoogleLogin = () => {
+    window.location.href = `${import.meta.env.VITE_BASE_URL}/api/auth/google`
+  }
+
   return (
     <>
       <Helmet>
@@ -88,6 +92,7 @@ function Login() {
             </div>
 
             <button
+            onClick={handleGoogleLogin}
               className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-surface-200 rounded-xl hover:bg-surface-50 transition-all
             font-medium text-surface-800 text-sm mb-6 shadow-sm"
             >
